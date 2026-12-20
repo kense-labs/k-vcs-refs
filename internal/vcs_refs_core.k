@@ -1,4 +1,4 @@
-namespace core;
+namespace vcs_refs_core;
 
 import std;
 

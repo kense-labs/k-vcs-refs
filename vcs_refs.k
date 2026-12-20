@@ -1,7 +1,7 @@
 namespace vcs_refs;
 
 import std;
-import .internal.core;
+import .internal.vcs_refs_core;
 
 // kind: 1=branch, 2=tag
 struct RefInfo {
@@ -21,7 +21,7 @@ fn resolve_ref(ref_name: const u8[:]) -> RefInfo {
     if ref_name.len == 0 || ref_name.len > 128 {
         return RefInfo { ok: false, rc: 1, kind: 0 };
     }
-    if core::has_bad_seq(ref_name) {
+    if vcs_refs_core::has_bad_seq(ref_name) {
         return RefInfo { ok: false, rc: 1, kind: 0 };
     }
     if starts_with(ref_name, "refs/heads/") && ref_name.len > 11 {
