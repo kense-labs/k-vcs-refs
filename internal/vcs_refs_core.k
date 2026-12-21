@@ -2,7 +2,7 @@ namespace vcs_refs_core;
 
 import std;
 
-fn has_bad_seq(s: const u8[:]) -> bool {
+inline fn has_bad_seq(s: const u8[:]) -> bool {
     if ends_with(s, ".lock") || ends_with(s, "/") { return true; }
     for i in 0..s.len {
         let b = s[i];

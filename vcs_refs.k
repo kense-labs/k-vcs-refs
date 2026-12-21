@@ -10,14 +10,14 @@ struct RefInfo {
     kind: i64  = 0,
 }
 
-fn refs_diagnostic(rc: i64) -> const u8[:] {
+inline fn refs_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_ref_format"; }
     if rc == 2 { return "unsupported_ref_namespace"; }
     return "unknown_error";
 }
 
-fn resolve_ref(ref_name: const u8[:]) -> RefInfo {
+inline fn resolve_ref(ref_name: const u8[:]) -> RefInfo {
     if ref_name.len == 0 || ref_name.len > 128 {
         return RefInfo { ok: false, rc: 1, kind: 0 };
     }
